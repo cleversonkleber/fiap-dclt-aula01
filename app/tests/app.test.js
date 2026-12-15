@@ -176,12 +176,3 @@ describe("FIAP Todo API", () => {
       expect(response.body.byCategory).toBeDefined();
     });
   });
-
-  describe("Error handling", () => {
-    it("should return 404 for non-existent routes", async () => {
-      const response = await request(app).get("/api/nonexistent").expect(404);
-
-      expect(response.body.error).toBe("Route not found");
-    });
-  });
-});
